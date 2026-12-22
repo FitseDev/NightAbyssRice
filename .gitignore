@@ -1,0 +1,7 @@
+# Runtime state
+state/swaybg.pid
+state/current-wallpaper
+state/thumbnails/
+
+# Separate upstream clone (simple-sddm-2) with its own .git
+sddm/night-hyprland/

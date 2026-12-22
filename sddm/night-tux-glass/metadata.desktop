@@ -1,0 +1,12 @@
+[SddmGreeterTheme]
+Name=Night Tux Glass
+Description=Full-screen Tux wallpaper with monochrome smoked glass
+Author=NightHyprland
+License=MIT
+Type=sddm-theme
+Version=1.0
+MainScript=Main.qml
+ConfigFile=theme.conf
+Theme-Id=night-tux-glass
+Theme-API=2.0
+QtVersion=6

@@ -1,0 +1,199 @@
+/* NightHyprland — Smoky Glass + Emerald */
+
+@define-color glass rgba(41, 47, 53, 0.96);
+@define-color glass-deep rgba(31, 37, 43, 0.98);
+@define-color glass-raised rgba(58, 66, 75, 0.98);
+@define-color glass-hover rgba(101, 240, 188, 0.12);
+@define-color emerald #65F0BC;
+@define-color emerald-border rgba(101, 240, 188, 0.30);
+@define-color foreground #E8F0F2;
+@define-color muted #A6B2B8;
+@define-color danger #E98591;
+
+* {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 11pt;
+    font-weight: 500;
+}
+
+.notification-row {
+    outline: none;
+    background: transparent;
+    margin: 4px;
+}
+
+.notification {
+    background: @glass;
+    color: @foreground;
+    border: 1px solid @emerald-border;
+    border-radius: 14px;
+    padding: 7px;
+    margin: 3px;
+}
+
+.notification-row:focus .notification,
+.notification-row:hover .notification {
+    background: @glass-raised;
+    border-color: @emerald;
+}
+
+.notification-content {
+    background: transparent;
+    color: @foreground;
+    padding: 5px;
+}
+
+.notification-default-action,
+.notification-action {
+    background: transparent;
+    color: @foreground;
+    border: none;
+    border-radius: 10px;
+}
+
+.notification-default-action:hover,
+.notification-action:hover {
+    background: @glass-hover;
+    color: @emerald;
+}
+
+.notification-action {
+    border-top: 1px solid @emerald-border;
+    padding: 6px;
+}
+
+.close-button {
+    background: @glass-raised;
+    color: @muted;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    min-width: 22px;
+    min-height: 22px;
+    margin: 4px;
+}
+
+.close-button:hover {
+    background: @danger;
+    color: #202329;
+}
+
+.summary {
+    background: transparent;
+    color: @foreground;
+    font-size: 11pt;
+    font-weight: bold;
+}
+
+.body {
+    background: transparent;
+    color: @muted;
+    font-size: 10pt;
+}
+
+.time {
+    background: transparent;
+    color: @emerald;
+    font-size: 9pt;
+}
+
+.body-image {
+    border-radius: 10px;
+    margin: 5px;
+}
+
+.inline-reply-entry {
+    background: @glass-deep;
+    color: @foreground;
+    caret-color: @emerald;
+    border: 1px solid @emerald-border;
+    border-radius: 10px;
+    padding: 6px;
+}
+
+.inline-reply-button {
+    background: @glass-raised;
+    color: @emerald;
+    border: 1px solid @emerald-border;
+    border-radius: 9px;
+    padding: 5px 9px;
+    margin-left: 5px;
+}
+
+.control-center {
+    background: @glass-deep;
+    color: @foreground;
+    border: 1px solid @emerald-border;
+    border-radius: 17px;
+    padding: 8px;
+}
+
+.control-center-list {
+    background: transparent;
+}
+
+.control-center-list-placeholder {
+    color: @muted;
+    opacity: 0.7;
+}
+
+.floating-notifications {
+    background: transparent;
+}
+
+.blank-window {
+    background: transparent;
+}
+
+.widget-title {
+    background: @glass-raised;
+    color: @foreground;
+    border: 1px solid @emerald-border;
+    border-radius: 11px;
+    margin: 6px;
+    padding: 8px;
+}
+
+.widget-title > button {
+    background: @glass;
+    color: @emerald;
+    border: 1px solid @emerald-border;
+    border-radius: 9px;
+    padding: 4px 8px;
+}
+
+.widget-title > button:hover {
+    background: @emerald;
+    color: #14211D;
+}
+
+.widget-dnd {
+    background: @glass-raised;
+    color: @foreground;
+    border-radius: 11px;
+    margin: 6px;
+    padding: 8px;
+}
+
+.widget-dnd > switch {
+    background: @glass;
+    border: 1px solid @emerald-border;
+    border-radius: 999px;
+}
+
+.widget-dnd > switch:checked {
+    background: @emerald;
+    border-color: @emerald;
+}
+
+.widget-dnd > switch slider {
+    background: @foreground;
+    border-radius: 999px;
+}
+
+.widget-label {
+    margin: 6px;
+}
+
+.widget-label > label {
+    color: @foreground;
+}

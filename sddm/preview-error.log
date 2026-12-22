@@ -1,0 +1,17 @@
+High-DPI autoscaling Enabled
+Reading from "/usr/local/share/wayland-sessions/hyprland-uwsm.desktop"
+Reading from "/usr/share/wayland-sessions/hyprland-uwsm.desktop"
+Reading from "/usr/local/share/wayland-sessions/hyprland.desktop"
+Reading from "/usr/share/wayland-sessions/hyprland.desktop"
+Reading from "/usr/local/share/wayland-sessions/nighthyprland.desktop"
+Reading from "/usr/share/wayland-sessions/nighthyprland.desktop"
+Loading theme configuration from "/home/nightabyss/NightHyprland/sddm/night-hyprland/theme.conf"
+Socket error:  "QLocalSocket::connectToServer: Invalid name"
+Loading file:///home/nightabyss/NightHyprland/sddm/night-hyprland/Main.qml...
+file:///home/nightabyss/NightHyprland/sddm/night-hyprland/Components/VirtualKeyboard.qml:7:1: module "QtQuick.VirtualKeyboard" is not installed
+file:///home/nightabyss/NightHyprland/sddm/night-hyprland/Main.qml:29:5: Unable to assign [undefined] to QString
+Adding view for "eDP-1" QRect(0,0 1920x1080)
+Loading file:///home/nightabyss/NightHyprland/sddm/night-hyprland/Main.qml...
+file:///home/nightabyss/NightHyprland/sddm/night-hyprland/Components/VirtualKeyboard.qml:7:1: module "QtQuick.VirtualKeyboard" is not installed
+file:///home/nightabyss/NightHyprland/sddm/night-hyprland/Main.qml:29:5: Unable to assign [undefined] to QString
+Adding view for "DP-1" QRect(1920,0 1920x1080)

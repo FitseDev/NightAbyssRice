@@ -1,0 +1,114 @@
+* {
+    bg:          #071510f5;
+    panel:       #0d1e16;
+    card:        #10251b;
+    selected:    #174d35;
+    fg:          #b7f7d8;
+    muted:       #709b83;
+    accent:      #39ff88;
+    border-col:  #28513d;
+
+    background-color: transparent;
+    text-color: @fg;
+    font: "Sans 11";
+}
+
+window {
+    width: 90%;
+    height: 85%;
+    location: south;
+    anchor: south;
+    y-offset: -16px;
+
+    padding: 10px;
+    border: 2px;
+    border-color: @accent;
+    border-radius: 16px;
+    background-color: @bg;
+}
+
+mainbox {
+    spacing: 18px;
+    children: [ inputbar, listview ];
+}
+
+inputbar {
+    padding: 12px;
+    spacing: 12px;
+    border-radius: 12px;
+    background-color: @panel;
+    children: [ prompt, entry ];
+}
+
+prompt {
+    text-color: @accent;
+}
+
+entry {
+    placeholder: "Search wallpapers...";
+    placeholder-color: @muted;
+    cursor-color: @accent;
+}
+
+listview {
+    columns: 6;
+    lines: 2;
+    fixed-height: false;
+    spacing: 8px;
+    scrollbar: true;
+    cycle: true;
+    layout: vertical;
+}
+
+element {
+    orientation: vertical;
+    children: [ element-icon, element-text ];
+    fixed-width: true;
+    fixed-height: true;
+    width: 180px;
+    height: 150px;
+    padding: 4px;
+    spacing: 4px;
+    border: 1px;
+    border-color: @border-col;
+    border-radius: 8px;
+    background-color: @card;
+}
+
+element normal {
+    background-color: @card;
+    text-color: @fg;
+}
+
+element selected {
+    background-color: @selected;
+    border: 2px;
+    border-color: @accent;
+    text-color: #effff5;
+}
+
+element-icon {
+    width: 13em;
+    height: 13em;
+    size: 8em;
+    expand: true;
+    horizontal-align: 0.5;
+    vertical-align: 0;
+    background-color: transparent;
+    padding: 0px;
+    border: 0px;
+}
+
+element-text {
+    expand: true;
+    padding: 0px;
+    margin: 0px;
+    horizontal-align: 0.5;
+    vertical-align: 0;
+    text-color: inherit;
+    background-color: transparent;
+}
+
+element selected element-text {
+    text-color: #effff5;
+}

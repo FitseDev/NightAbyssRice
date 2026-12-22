@@ -1,0 +1,161 @@
+* {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 11px;
+    font-weight: 500;
+    min-height: 0;
+    border: none;
+}
+
+window#waybar {
+    background: transparent;
+    color: #E8F0F2;
+}
+
+/* Smoky gray glass capsules */
+#workspaces,
+#clock,
+#network,
+#bluetooth,
+#hardware,
+#pulseaudio,
+#battery,
+#tray {
+    background: rgba(41, 47, 53, 0.96);
+    color: #E8F0F2;
+    border: 1px solid rgba(101, 240, 188, 0.25);
+    border-radius: 11px;
+    margin: 4px 3px;
+    padding: 0 8px;
+}
+
+/* Workspaces */
+#workspaces {
+    padding: 0 3px;
+}
+
+#workspaces button {
+    color: #9BAEAC;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    padding: 0 8px;
+    margin: 3px 1px;
+    transition: background 150ms ease, color 150ms ease;
+}
+
+#workspaces button:hover {
+    color: #8BFFD3;
+    background: rgba(101, 240, 188, 0.12);
+}
+
+#workspaces button.active {
+    color: #14211D;
+    background: #65F0BC;
+    font-weight: bold;
+}
+
+#workspaces button.urgent {
+    color: #FFFFFF;
+    background: #B95D68;
+}
+
+/* Clock */
+#clock {
+    color: #F2F6F7;
+    font-weight: bold;
+    padding: 0 12px;
+}
+
+/* Network and Bluetooth */
+#network,
+#bluetooth {
+    color: #8BFFD3;
+}
+
+#network.disconnected,
+#bluetooth.disabled,
+#bluetooth.off {
+    color: #82918F;
+}
+
+/* Hardware hover drawer */
+#hardware {
+    background: rgba(41, 47, 53, 0.96);
+    padding: 0 7px;
+}
+
+#custom-hardware {
+    color: #65F0BC;
+    background: transparent;
+    padding: 0 3px;
+}
+
+#cpu,
+#memory,
+#temperature {
+    background: rgba(48, 56, 63, 0.98);
+    border: 1px solid rgba(101, 240, 188, 0.20);
+    border-radius: 9px;
+    margin: 2px 3px;
+    padding: 2px 8px;
+}
+
+#cpu {
+    color: #8ADBC1;
+}
+
+#memory {
+    color: #C4B5FD;
+}
+
+#temperature {
+    color: #E6C985;
+}
+
+#temperature.critical {
+    color: #FF8585;
+}
+
+/* Audio */
+#pulseaudio {
+    color: #A9D7F5;
+}
+
+#pulseaudio.muted {
+    color: #879397;
+}
+
+/* Battery */
+#battery {
+    color: #B9EBD5;
+}
+
+#battery.charging {
+    color: #65F0BC;
+}
+
+#battery.warning {
+    color: #E6C985;
+}
+
+#battery.critical {
+    color: #FF8585;
+}
+
+/* System tray */
+#tray {
+    padding: 0 7px;
+}
+
+#tray > .needs-attention {
+    color: #FF8585;
+}
+
+/* Tooltips */
+tooltip {
+    background: rgba(35, 41, 47, 0.98);
+    color: #E8F0F2;
+    border: 1px solid rgba(101, 240, 188, 0.35);
+    border-radius: 9px;
+    padding: 6px 9px;
+}
