@@ -10,9 +10,9 @@
 -- require("myColors")
 
 
--- NightHyprland repository location
+-- NightAbyssRice repository location
 local home = os.getenv("HOME") or ""
-local base = os.getenv("NIGHTHYPRLAND_DIR") or (home .. "/NightHyprland")
+local base = os.getenv("NIGHTABYSSRICE_DIR") or (home .. "/NightAbyssRice")
 
 ------------------
 ---- MONITORS ----
@@ -394,7 +394,7 @@ hl.window_rule({
     float = true,
 })
 
--- NightHyprland: glass blur for Rofi, Waybar, notifications
+-- NightAbyssRice: glass blur for Rofi, Waybar, notifications
 hl.layer_rule({
     name = "rofi-glass-blur",
     match = { namespace = "rofi" },
@@ -420,7 +420,7 @@ hl.layer_rule({
 })
 
 ----------------------------------------
--- NightHyprland monitor workspace mapping
+-- NightAbyssRice monitor workspace mapping
 ----------------------------------------
 
 -- Laptop display: workspaces 1-5
@@ -454,7 +454,7 @@ hl.config({
 })
 
 ----------------------------------------
--- NightHyprland desktop autostart
+-- NightAbyssRice desktop autostart
 ----------------------------------------
 
 hl.on("hyprland.start", function()

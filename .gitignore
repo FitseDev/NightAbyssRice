@@ -19,5 +19,6 @@ waybar/colors.css
 *.before-*
 *.log
 
-# Separate upstream SDDM theme clone with its own .git
-sddm/night-hyprland/
+# Extra local SDDM theme checkouts
+sddm/*/
+!sddm/night-tux-glass/

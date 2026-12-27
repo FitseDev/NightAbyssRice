@@ -2,7 +2,7 @@
 set -euo pipefail
 
 BASE="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-DEFAULT_BASE="$HOME/NightHyprland"
+DEFAULT_BASE="$HOME/NightAbyssRice"
 STATE_DIR="$BASE/state"
 INSTALL_SESSION=1
 SKIP_DEPS=0
@@ -20,7 +20,7 @@ Options:
   --skip-deps    Skip dependency checks
   -h, --help     Show this help
 
-Recommended checkout location: ~/NightHyprland
+Recommended checkout location: ~/NightAbyssRice
 EOF
 }
 
@@ -35,12 +35,12 @@ while (($#)); do
 done
 
 [[ "$EUID" -ne 0 ]] || die "Run install.sh as your normal user, not root."
-[[ -f "$BASE/hyprland.lua" ]] || die "This does not look like the NightHyprland repository."
+[[ -f "$BASE/hyprland.lua" ]] || die "This does not look like the NightAbyssRice repository."
 
 if [[ "$BASE" != "$DEFAULT_BASE" ]]; then
     if [[ -e "$DEFAULT_BASE" || -L "$DEFAULT_BASE" ]]; then
         if [[ "$(readlink -f "$DEFAULT_BASE" 2>/dev/null || true)" != "$(readlink -f "$BASE")" ]]; then
-            die "$DEFAULT_BASE already exists and does not point to $BASE. Move it or clone NightHyprland into $DEFAULT_BASE."
+            die "$DEFAULT_BASE already exists and does not point to $BASE. Move it or clone NightAbyssRice into $DEFAULT_BASE."
         fi
     else
         ln -s -- "$BASE" "$DEFAULT_BASE"
@@ -156,7 +156,7 @@ info "Generating theme files from $(basename "$IMAGE")..."
 ) || die "wallust failed. Check wallust/wallust.toml and the wallpaper path."
 
 backup_target() {
-    local target="$1" backup="${1}.before-nighthyprland"
+    local target="$1" backup="${1}.before-nightabyssrice"
     if [[ -e "$target" || -L "$target" ]]; then
         if [[ -e "$backup" || -L "$backup" ]]; then
             backup="${backup}.$(date +%Y%m%d%H%M%S)"
@@ -169,7 +169,7 @@ backup_target() {
 link_to() {
     local target="$1" source="$2"
     mkdir -p "$(dirname -- "$target")"
-    if [[ -L "$target" && "$(readlink -f "$target" 2>/dev/null || true)" == "$(readlink -f "$source")" ]]; then
+    if [[ -L "$target" && "$(readlink -- "$target" 2>/dev/null || true)" == "$source" ]]; then
         return
     fi
     backup_target "$target"
@@ -219,16 +219,16 @@ done
 START_HYPRLAND="$(command -v start-hyprland 2>/dev/null || printf '/usr/bin/start-hyprland')"
 ENV_CMD="$(command -v env 2>/dev/null || printf '/usr/bin/env')"
 SESSION_DESKTOP="[Desktop Entry]
-Name=NightHyprland
-Comment=Hyprland desktop powered by NightHyprland
-Exec=$ENV_CMD NIGHTHYPRLAND_DIR=\"$BASE\" $START_HYPRLAND -- --config \"$BASE/hyprland.lua\"
+Name=NightAbyssRice
+Comment=Hyprland desktop powered by NightAbyssRice
+Exec=$ENV_CMD NIGHTABYSSRICE_DIR=\"$BASE\" $START_HYPRLAND -- --config \"$BASE/hyprland.lua\"
 Type=Application
 DesktopNames=Hyprland"
-SESSION_FILE="$STATE_DIR/nighthyprland.desktop"
+SESSION_FILE="$STATE_DIR/nightabyssrice.desktop"
 write_config "$SESSION_FILE" "$SESSION_DESKTOP"
 
 if ((INSTALL_SESSION)); then
-    SYSTEM_SESSION="/usr/share/wayland-sessions/nighthyprland.desktop"
+    SYSTEM_SESSION="/usr/share/wayland-sessions/nightabyssrice.desktop"
     if [[ -w "$(dirname -- "$SYSTEM_SESSION")" ]]; then
         install -Dm644 "$SESSION_FILE" "$SYSTEM_SESSION"
         info "Installed session entry $SYSTEM_SESSION"
@@ -249,5 +249,5 @@ fi
 
 info "Installation complete."
 info "Reload the current session with: hyprctl reload"
-info "Next login: choose the NightHyprland session in your display manager."
+info "Next login: choose the NightAbyssRice session in your display manager."
 info "Change wallpaper with Super+W. Read README.md and TROUBLESHOOTING.md for details."

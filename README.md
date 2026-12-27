@@ -1,8 +1,8 @@
-# NightHyprland
+# NightAbyssRice
 
 A clean, modular Hyprland desktop built around wallpaper-driven colors, glass surfaces, and a small set of keyboard-first utilities.
 
-NightHyprland targets Hyprland's Lua configuration (0.57+) and is developed on Arch Linux. It uses Wallust to regenerate the palette for Hyprland borders, Waybar, SwayNC, rofi, kitty, hyprlock, GTK 3/4, and SwayOSD whenever the wallpaper changes.
+NightAbyssRice targets Hyprland's Lua configuration (0.57+) and is developed on Arch Linux. It uses Wallust to regenerate the palette for Hyprland borders, Waybar, SwayNC, rofi, kitty, hyprlock, GTK 3/4, and SwayOSD whenever the wallpaper changes.
 
 ## Features
 
@@ -56,11 +56,11 @@ sudo pacman -S --needed \
 
 ## Installation
 
-Clone the repository to `~/NightHyprland` (recommended):
+Clone the repository to `~/NightAbyssRice` (recommended):
 
 ```bash
-git clone <repository-url> ~/NightHyprland
-cd ~/NightHyprland
+git clone <repository-url> ~/NightAbyssRice
+cd ~/NightAbyssRice
 ./install.sh
 ```
 
@@ -74,10 +74,10 @@ The installer is idempotent and performs the following:
    - `~/.config/swayosd/style.css`
    - `~/.config/kitty/theme.conf`
 4. Writes GTK 3/4 settings and `gtk.css` imports for the generated palette.
-5. Generates and optionally installs `/usr/share/wayland-sessions/nighthyprland.desktop`.
-6. Backs up any conflicting files as `*.before-nighthyprland`.
+5. Generates and optionally installs `/usr/share/wayland-sessions/nightabyssrice.desktop`.
+6. Backs up any conflicting files as `*.before-nightabyssrice`.
 
-If you clone NightHyprland outside `~/NightHyprland`, the installer creates a `~/NightHyprland` symlink so the command paths in Waybar, SwayNC, and hypridle keep working. If `~/NightHyprland` already points elsewhere, the installer stops and asks you to resolve it first.
+If you clone NightAbyssRice outside `~/NightAbyssRice`, the installer creates a `~/NightAbyssRice` symlink so the command paths in Waybar, SwayNC, and hypridle keep working. If `~/NightAbyssRice` already points elsewhere, the installer stops and asks you to resolve it first.
 
 Installer options:
 
@@ -92,7 +92,7 @@ The installer prompts for `sudo` only when it needs to write the system Wayland 
 ### Start the session
 
 1. Log out of your current desktop.
-2. Choose **NightHyprland** in your display manager.
+2. Choose **NightAbyssRice** in your display manager.
 3. Select a wallpaper with `Super + W`.
 
 To reload configuration changes in a running session:
@@ -105,7 +105,7 @@ hyprctl configerrors
 After changing GTK settings or colors, restart GTK applications (for example Thunar) so they load the new theme. Restart or refresh Waybar and SwayNC with:
 
 ```bash
-~/NightHyprland/scripts/reload-waybar.sh
+~/NightAbyssRice/scripts/reload-waybar.sh
 swaync-client -rs
 ```
 
@@ -180,7 +180,7 @@ Generated files (`gtk/colors.css`, `hyprlock-colors.conf`, `kitty/theme.conf`, `
 To customize colors, edit templates under `wallust/templates/` or the scheme in `wallust/wallust.toml`, then run:
 
 ```bash
-~/NightHyprland/scripts/apply-wallpaper.sh
+~/NightAbyssRice/scripts/apply-wallpaper.sh
 ```
 
 Add wallpapers to `wallpapers/`; the directory is ignored except for the tracked default `Tux.png`. Your images stay local and are not committed.
@@ -209,7 +209,7 @@ Add wallpapers to `wallpapers/`; the directory is ignored except for the tracked
 The bundled `sddm/night-tux-glass` theme is independent of the desktop session. To install it:
 
 ```bash
-sudo cp -r ~/NightHyprland/sddm/night-tux-glass /usr/share/sddm/themes/
+sudo cp -r ~/NightAbyssRice/sddm/night-tux-glass /usr/share/sddm/themes/
 ```
 
 Set the active theme in `/etc/sddm.conf` (check `/etc/sddm.conf.d/` overrides too):

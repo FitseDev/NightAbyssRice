@@ -130,7 +130,7 @@ Rectangle {
                     spacing: 4
 
                     Text {
-                        text: "NIGHTHYPRLAND"
+                        text: "NIGHTABYSSRICE"
                         color: "#FFFFFFFF"
                         font.family: "JetBrainsMono Nerd Font"
                         font.pixelSize: 15

@@ -47,7 +47,7 @@ while true; do
     if [[ "$status" == "Discharging" ]]; then
         if (( capacity <= 5 )) && (( sent5 == 0 )); then
             notify-send \
-                --app-name="NightHyprland Battery" \
+                --app-name="NightAbyssRice Battery" \
                 --urgency=critical \
                 "CRITICAL: Battery ${capacity}%" \
                 "Connect your charger now."
@@ -56,7 +56,7 @@ while true; do
 
         elif (( capacity <= 20 )) && (( sent20 == 0 )); then
             notify-send \
-                --app-name="NightHyprland Battery" \
+                --app-name="NightAbyssRice Battery" \
                 --urgency=normal \
                 "Battery low: ${capacity}%" \
                 "Battery is at 20% or below. Consider charging."

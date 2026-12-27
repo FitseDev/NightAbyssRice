@@ -64,7 +64,7 @@
       "actions": [
         {
           "label": "󰌾",
-          "command": "sh -c 'exec \"$HOME/NightHyprland/scripts/lock.sh\"'"
+          "command": "sh -c 'exec \"$HOME/NightAbyssRice/scripts/lock.sh\"'"
         },
         {
           "label": "󰍃",
@@ -72,7 +72,7 @@
         },
         {
           "label": "󰤨",
-          "command": "sh -c 'exec kitty --config \"$HOME/NightHyprland/kitty/kitty.conf\" --class nmtui -e nmtui'"
+          "command": "sh -c 'exec kitty --config \"$HOME/NightAbyssRice/kitty/kitty.conf\" --class nmtui -e nmtui'"
         },
         {
           "label": "󰂯",

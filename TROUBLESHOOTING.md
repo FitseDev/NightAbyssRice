@@ -3,7 +3,7 @@
 Start with the basics:
 
 ```bash
-cd ~/NightHyprland
+cd ~/NightAbyssRice
 hyprctl configerrors
 hyprctl monitors -j | jq -r '.[].name'
 ./install.sh --no-session
@@ -11,32 +11,32 @@ hyprctl monitors -j | jq -r '.[].name'
 
 `hyprctl configerrors` should print nothing. `./install.sh --no-session` safely regenerates theme files and compatibility symlinks without changing the system session entry.
 
-## NightHyprland is missing from the display manager
+## NightAbyssRice is missing from the display manager
 
 Check that the session entry exists and points at your checkout:
 
 ```bash
-cat /usr/share/wayland-sessions/nighthyprland.desktop
+cat /usr/share/wayland-sessions/nightabyssrice.desktop
 ```
 
 It should contain an `Exec` line similar to:
 
 ```ini
-Exec=env NIGHTHYPRLAND_DIR="/home/you/NightHyprland" /usr/bin/start-hyprland -- --config "/home/you/NightHyprland/hyprland.lua"
+Exec=env NIGHTABYSSRICE_DIR="/home/you/NightAbyssRice" /usr/bin/start-hyprland -- --config "/home/you/NightAbyssRice/hyprland.lua"
 ```
 
 If it is missing or stale, run `./install.sh` and approve the `sudo` prompt. To install it manually:
 
 ```bash
-sudo install -Dm644 ~/NightHyprland/state/nighthyprland.desktop \
-  /usr/share/wayland-sessions/nighthyprland.desktop
+sudo install -Dm644 ~/NightAbyssRice/state/nightabyssrice.desktop \
+  /usr/share/wayland-sessions/nightabyssrice.desktop
 ```
 
-If you cloned the repository somewhere other than `~/NightHyprland`, run `./install.sh` from the new location. It creates a `~/NightHyprland` compatibility symlink when that path is free. Waybar, SwayNC, and hypridle command paths assume `~/NightHyprland` resolves to the checkout.
+If you cloned the repository somewhere other than `~/NightAbyssRice`, run `./install.sh` from the new location. It creates a `~/NightAbyssRice` compatibility symlink when that path is free. Waybar, SwayNC, and hypridle command paths assume `~/NightAbyssRice` resolves to the checkout.
 
 ## `hyprctl keyword` says unknown request or Lua dispatchers fail
 
-NightHyprland uses Hyprland's Lua configuration, not the legacy Hyprland language. Legacy commands such as `hyprctl keyword general:border_size 2` and `hyprctl dispatch focuswindow ...` are not valid in this setup.
+NightAbyssRice uses Hyprland's Lua configuration, not the legacy Hyprland language. Legacy commands such as `hyprctl keyword general:border_size 2` and `hyprctl dispatch focuswindow ...` are not valid in this setup.
 
 Use Lua APIs instead:
 
@@ -49,7 +49,7 @@ hyprctl dispatch 'hl.dsp.dpms({ action = "enable" })'
 Validate the config before reloading:
 
 ```bash
-luac -p ~/NightHyprland/hyprland.lua
+luac -p ~/NightAbyssRice/hyprland.lua
 hyprctl reload
 hyprctl configerrors
 ```
@@ -67,7 +67,7 @@ pgrep -a hypridle
 Run the wallpaper pipeline directly and read its messages:
 
 ```bash
-cd ~/NightHyprland
+cd ~/NightAbyssRice
 ./scripts/apply-wallpaper.sh
 ```
 
@@ -90,7 +90,7 @@ If `awww` is not installed, the script falls back to `swaybg`. Make sure at leas
 If Wallust fails, run it with output visible. It must run from the repository root because targets in `wallust/wallust.toml` are relative:
 
 ```bash
-cd ~/NightHyprland
+cd ~/NightAbyssRice
 wallust run -d wallust -s "$(cat state/current-wallpaper)"
 ```
 
@@ -115,12 +115,12 @@ ls -l \
   ~/.config/kitty/theme.conf
 ```
 
-Each should point into `~/NightHyprland`. Re-run `./install.sh` to repair them. A conflicting regular file is moved to `*.before-nighthyprland`.
+Each should point into `~/NightAbyssRice`. Re-run `./install.sh` to repair them. A conflicting regular file is moved to `*.before-nightabyssrice`.
 
 Then reload the UI:
 
 ```bash
-~/NightHyprland/scripts/reload-waybar.sh
+~/NightAbyssRice/scripts/reload-waybar.sh
 swaync-client -rs
 ```
 
@@ -137,7 +137,7 @@ SwayOSD reads `~/.config/swayosd/style.css`, which the installer symlinks to the
 
 ```bash
 pgrep -a swayosd-server
-~/NightHyprland/scripts/start-swayosd.sh
+~/NightAbyssRice/scripts/start-swayosd.sh
 ```
 
 The wallpaper script restarts SwayOSD after regenerating its CSS.
@@ -162,14 +162,14 @@ Then update these places if your laptop or external output uses different names:
 Reload after editing:
 
 ```bash
-~/NightHyprland/scripts/reload-waybar.sh
+~/NightAbyssRice/scripts/reload-waybar.sh
 ```
 
 If `jq` is missing, the external-bar detection and window switcher cannot parse Hyprland JSON. Install `jq`.
 
 ## GTK applications still use a light theme
 
-NightHyprland exports `GTK_THEME=Adwaita:dark` from `hyprland.lua` and writes `gtk-3.0`/`gtk-4.0` settings. Applications already running keep the environment they were launched with, so restart the application completely.
+NightAbyssRice exports `GTK_THEME=Adwaita:dark` from `hyprland.lua` and writes `gtk-3.0`/`gtk-4.0` settings. Applications already running keep the environment they were launched with, so restart the application completely.
 
 Check a running application's environment:
 
@@ -193,13 +193,13 @@ cat ~/.config/gtk-4.0/gtk.css
 cat ~/.config/gtk-4.0/settings.ini
 ```
 
-`gtk.css` imports the absolute path to `~/NightHyprland/gtk/colors.css`. If you move the repository, re-run `./install.sh` so the import path is rewritten.
+`gtk.css` imports the absolute path to `~/NightAbyssRice/gtk/colors.css`. If you move the repository, re-run `./install.sh` so the import path is rewritten.
 
 Missing icon or cursor themes produce warnings but are not fatal; GTK falls back to Adwaita. To use the intended look, install `Flat-Remix-Blue-Dark` under `~/.themes` and `Bibata-Modern-Ice` under `~/.icons`, or edit the names in the installer and `hyprland.lua`.
 
 ## Audio is on `Dummy Output` or has no sound
 
-This is usually a host audio-card state problem, not a NightHyprland configuration issue. Check the stack:
+This is usually a host audio-card state problem, not a NightAbyssRice configuration issue. Check the stack:
 
 ```bash
 systemctl --user status wireplumber --no-pager
@@ -233,7 +233,7 @@ Install the package providing `swayosd-server` and `swayosd-client`, then start 
 
 ```bash
 command -v swayosd-server swayosd-client
-~/NightHyprland/scripts/start-swayosd.sh
+~/NightAbyssRice/scripts/start-swayosd.sh
 pgrep -a swayosd-server
 ```
 
@@ -297,7 +297,7 @@ wl-paste --type image --watch cliphist store &
 For rofi errors, launch the same picker from a terminal, for example:
 
 ```bash
-~/NightHyprland/scripts/launcher.sh
+~/NightAbyssRice/scripts/launcher.sh
 ```
 
 The emoji picker reads `scripts/emoji-list.txt`. If the list is empty or missing, restore it from the repository. The window switcher requires `jq` to parse `hyprctl clients -j` and uses the Lua dispatcher `hl.dsp.focus({ window = "address:..." })`; legacy `hyprctl dispatch focuswindow` is not supported by this Lua config.
@@ -310,14 +310,14 @@ Waybar and SwayNC invoke these tools:
 - `blueman-manager` from `blueman`
 - `pavucontrol`
 
-Install the corresponding packages. The click commands use `sh -c` so `$HOME` is expanded; confirm that `$HOME/NightHyprland` resolves to the checkout (the installer creates this symlink if needed).
+Install the corresponding packages. The click commands use `sh -c` so `$HOME` is expanded; confirm that `$HOME/NightAbyssRice` resolves to the checkout (the installer creates this symlink if needed).
 
 ## Lock screen or idle behavior is broken
 
 Test the lock command directly:
 
 ```bash
-~/NightHyprland/scripts/lock.sh
+~/NightAbyssRice/scripts/lock.sh
 ```
 
 If it does nothing, check for an existing hyprlock process:
@@ -331,7 +331,7 @@ pgrep -a hyprlock
 Check the generated lock colors and config:
 
 ```bash
-ls -l ~/NightHyprland/hyprlock-colors.conf
+ls -l ~/NightAbyssRice/hyprlock-colors.conf
 hyprlock --version
 ```
 
@@ -340,7 +340,7 @@ hyprlock --version
 For idle debugging, run hypridle in verbose mode in a terminal:
 
 ```bash
-hypridle -c ~/NightHyprland/hypridle.conf -v
+hypridle -c ~/NightAbyssRice/hypridle.conf -v
 ```
 
 DPMS actions use the Lua dispatcher:
@@ -386,7 +386,7 @@ It stores alert state under `${XDG_STATE_HOME:-$HOME/.local/state}/night-battery
 The optional theme lives at `sddm/night-tux-glass`. Install it and confirm the active theme:
 
 ```bash
-sudo cp -r ~/NightHyprland/sddm/night-tux-glass /usr/share/sddm/themes/
+sudo cp -r ~/NightAbyssRice/sddm/night-tux-glass /usr/share/sddm/themes/
 grep -R "Current=" /etc/sddm.conf /etc/sddm.conf.d 2>/dev/null
 ```
 
@@ -402,18 +402,18 @@ Test the theme without logging out, if `sddm-greeter-qt6` is installed:
 sddm-greeter-qt6 --test-mode --theme /usr/share/sddm/themes/night-tux-glass
 ```
 
-The theme uses Qt 6 QML; missing QML modules show up in the SDDM journal. If a local checkout contains `sddm/night-hyprland`, that directory is a gitignored upstream clone and is not required by the desktop setup.
+The theme uses Qt 6 QML; missing QML modules show up in the SDDM journal. Any extra SDDM theme checkouts under `sddm/` are gitignored and are not required by the desktop setup.
 
-## `install.sh` reports an existing `~/NightHyprland`
+## `install.sh` reports an existing `~/NightAbyssRice`
 
-The installer only creates a compatibility symlink when `~/NightHyprland` is free. If it already exists and points somewhere else, remove or rename the old path (for example `mv ~/NightHyprland ~/NightHyprland.old`) or clone this checkout directly into `~/NightHyprland`, then re-run `./install.sh`.
+The installer only creates a compatibility symlink when `~/NightAbyssRice` is free. If it already exists and points somewhere else, remove or rename the old path (for example `mv ~/NightAbyssRice ~/NightAbyssRice.old`) or clone this checkout directly into `~/NightAbyssRice`, then re-run `./install.sh`.
 
 ## Starting over safely
 
 Runtime state and generated colors can be regenerated:
 
 ```bash
-cd ~/NightHyprland
+cd ~/NightAbyssRice
 rm -f state/current-wallpaper state/swaybg.pid state/swayosd.pid \
   state/waybar-*.pid state/hypr-colors.sh
 rm -rf state/thumbnails
