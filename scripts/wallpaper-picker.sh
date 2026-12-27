@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-BASE="$HOME/NightHyprland"
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+BASE="$(cd -- "$SCRIPT_DIR/.." && pwd)"
 WALLDIR="$BASE/wallpapers"
 CACHE="$BASE/state/thumbnails"
 CURRENT="$BASE/state/current-wallpaper"

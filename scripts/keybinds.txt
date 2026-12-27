@@ -31,6 +31,6 @@ Super + RMB drag          Resize window
 Volume / Brightness keys  OSD + control
 Media keys                Play / pause / next / previous
 Shift + End               Power off immediately
-Wallpaper wifi icon       Open nmtui
+Waybar wifi icon          Open nmtui
 Clock click               Toggle notifications
 Clock right-click         Toggle Do Not Disturb

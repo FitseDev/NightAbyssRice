@@ -10,6 +10,10 @@
 -- require("myColors")
 
 
+-- NightHyprland repository location
+local home = os.getenv("HOME") or ""
+local base = os.getenv("NIGHTHYPRLAND_DIR") or (home .. "/NightHyprland")
+
 ------------------
 ---- MONITORS ----
 ------------------
@@ -28,7 +32,7 @@ hl.monitor({
 ---------------------
 
 -- Set programs that you use
-local terminal = "kitty --config /home/nightabyss/NightHyprland/kitty/kitty.conf"
+local terminal = "kitty --config " .. base .. "/kitty/kitty.conf"
 local fileManager = "thunar"
 local menu        = "hyprlauncher"
 
@@ -42,7 +46,7 @@ local menu        = "hyprlauncher"
 -- Autostart necessary processes (like notifications daemons, status bars, etc.)
 -- Or execute your favorite apps at launch like this:
 --
--- hl.on("hyprland.start", function () 
+-- hl.on("hyprland.start", function ()
 --   hl.exec_cmd(terminal)
 --   hl.exec_cmd("nm-applet")
 --   hl.exec_cmd("waybar & hyprpaper & firefox")
@@ -264,15 +268,15 @@ local closeWindowBind = hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 
-hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("/home/nightabyss/NightHyprland/scripts/launcher.sh"))
-hl.bind(mainMod .. " + SHIFT + L", hl.dsp.exec_cmd("/home/nightabyss/NightHyprland/scripts/lock.sh"))
+hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(base .. "/scripts/launcher.sh"))
+hl.bind(mainMod .. " + SHIFT + L", hl.dsp.exec_cmd(base .. "/scripts/lock.sh"))
 hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd("swaync-client -t -sw"))
-hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd("/home/nightabyss/NightHyprland/scripts/clipboard.sh"))
-hl.bind(mainMod .. " + TAB", hl.dsp.exec_cmd("/home/nightabyss/NightHyprland/scripts/window-switcher.sh"))
-hl.bind(mainMod .. " + period", hl.dsp.exec_cmd("/home/nightabyss/NightHyprland/scripts/emoji-picker.sh"))
-hl.bind(mainMod .. " + H", hl.dsp.exec_cmd("/home/nightabyss/NightHyprland/scripts/keybind-help.sh"))
-hl.bind(mainMod .. " + G", hl.dsp.exec_cmd("/home/nightabyss/NightHyprland/scripts/web-search.sh"))
-hl.bind(mainMod .. " + SHIFT + F", hl.dsp.exec_cmd("/home/nightabyss/NightHyprland/scripts/file-browser.sh"))
+hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd(base .. "/scripts/clipboard.sh"))
+hl.bind(mainMod .. " + TAB", hl.dsp.exec_cmd(base .. "/scripts/window-switcher.sh"))
+hl.bind(mainMod .. " + period", hl.dsp.exec_cmd(base .. "/scripts/emoji-picker.sh"))
+hl.bind(mainMod .. " + H", hl.dsp.exec_cmd(base .. "/scripts/keybind-help.sh"))
+hl.bind(mainMod .. " + G", hl.dsp.exec_cmd(base .. "/scripts/web-search.sh"))
+hl.bind(mainMod .. " + SHIFT + F", hl.dsp.exec_cmd(base .. "/scripts/file-browser.sh"))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 -- Cycle between windows
 hl.bind(mainMod .. " + J", hl.dsp.window.cycle_next({ prev = true }))
@@ -290,7 +294,7 @@ hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen())
 hl.bind("SHIFT + End", hl.dsp.exec_cmd("systemctl poweroff"))
 
 -- Wallpaper picker
-hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("/home/nightabyss/NightHyprland/scripts/wallpaper-picker.sh"))
+hl.bind(mainMod .. " + W", hl.dsp.exec_cmd(base .. "/scripts/wallpaper-picker.sh"))
 
 -- Custom KeyBinds for apps
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("firefox"))
@@ -313,7 +317,7 @@ end
 
 -- Example special workspace (scratchpad)
 hl.bind(mainMod .. " + S",         hl.dsp.workspace.toggle_special("magic"))
-hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("/home/nightabyss/NightHyprland/scripts/screenshot.sh"))
+hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd(base .. "/scripts/screenshot.sh"))
 
 -- Scroll through existing workspaces with mainMod + scroll
 hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
@@ -324,8 +328,8 @@ hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 -- Laptop multimedia keys for volume and LCD brightness
-local osdVolume = "/home/nightabyss/NightHyprland/scripts/osd-volume.sh"
-local osdBrightness = "/home/nightabyss/NightHyprland/scripts/osd-brightness.sh"
+local osdVolume = base .. "/scripts/osd-volume.sh"
+local osdBrightness = base .. "/scripts/osd-brightness.sh"
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd(osdVolume .. " raise"), { locked = true, repeating = true })
 hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd(osdVolume .. " lower"), { locked = true, repeating = true })
 hl.bind("XF86AudioMute",        hl.dsp.exec_cmd(osdVolume .. " mute"),  { locked = true, repeating = true })
@@ -454,20 +458,20 @@ hl.config({
 ----------------------------------------
 
 hl.on("hyprland.start", function()
-    hl.exec_cmd("/home/nightabyss/NightHyprland/scripts/start-wallpaper.sh")
+    hl.exec_cmd(base .. "/scripts/start-wallpaper.sh")
     -- Themed status bars (laptop + external)
-    hl.exec_cmd("/home/nightabyss/NightHyprland/scripts/start-waybar.sh")
+    hl.exec_cmd(base .. "/scripts/start-waybar.sh")
 
     -- Custom notifications
-    hl.exec_cmd("swaync -c /home/nightabyss/NightHyprland/swaync/config.json -s /home/nightabyss/NightHyprland/swaync/style.css")
+    hl.exec_cmd("swaync -c " .. base .. "/swaync/config.json -s " .. base .. "/swaync/style.css")
 
     -- Idle lock / screen power management
-    hl.exec_cmd("hypridle -c /home/nightabyss/NightHyprland/hypridle.conf")
+    hl.exec_cmd("hypridle -c " .. base .. "/hypridle.conf")
 
     -- Clipboard history watchers
     hl.exec_cmd("wl-paste --type text --watch cliphist store")
     hl.exec_cmd("wl-paste --type image --watch cliphist store")
 
     -- Volume/brightness OSD
-    hl.exec_cmd("/home/nightabyss/NightHyprland/scripts/start-swayosd.sh")
+    hl.exec_cmd(base .. "/scripts/start-swayosd.sh")
 end)

@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-BASE="$HOME/NightHyprland"
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+BASE="$(cd -- "$SCRIPT_DIR/.." && pwd)"
 WALLDIR="$BASE/wallpapers"
 CURRENT="$BASE/state/current-wallpaper"
 OLDPID="$BASE/state/swaybg.pid"
 
-mkdir -p "$BASE/state"
+mkdir -p "$BASE/state" "$BASE/gtk" "$BASE/swayosd"
 
 IMAGE="${1:-}"
 if [[ -z "$IMAGE" ]]; then
@@ -74,7 +75,7 @@ fi
 
 # Regenerate every theme file from the wallpaper's palette.
 if command -v wallust >/dev/null 2>&1; then
-    wallust run -d "$BASE/wallust" -q -s "$IMAGE" >/dev/null 2>&1 || \
+    (cd "$BASE" && wallust run -d "$BASE/wallust" -q -s "$IMAGE") >/dev/null 2>&1 || \
         echo "wallust failed for $IMAGE" >&2
 fi
 

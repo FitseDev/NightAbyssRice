@@ -5,25 +5,25 @@ threshold = 11
 
 [templates]
 waybar.template = 'waybar-colors.css'
-waybar.target = '/home/nightabyss/NightHyprland/waybar/colors.css'
+waybar.target = 'waybar/colors.css'
 
 swaync.template = 'swaync-colors.css'
-swaync.target = '/home/nightabyss/NightHyprland/swaync/colors.css'
+swaync.target = 'swaync/colors.css'
 
 rofi.template = 'rofi-palette.rasi'
-rofi.target = '/home/nightabyss/NightHyprland/rofi/palette.rasi'
+rofi.target = 'rofi/palette.rasi'
 
 kitty.template = 'kitty-colors.conf'
-kitty.target = '/home/nightabyss/NightHyprland/kitty/theme.conf'
+kitty.target = 'kitty/theme.conf'
 
 hyprlock.template = 'hyprlock-colors.conf'
-hyprlock.target = '/home/nightabyss/NightHyprland/hyprlock-colors.conf'
+hyprlock.target = 'hyprlock-colors.conf'
 
 hypr.template = 'hypr-colors.sh'
-hypr.target = '/home/nightabyss/NightHyprland/state/hypr-colors.sh'
+hypr.target = 'state/hypr-colors.sh'
 
 gtk.template = 'gtk-colors.css'
-gtk.target = '/home/nightabyss/NightHyprland/gtk/colors.css'
+gtk.target = 'gtk/colors.css'
 
 swayosd.template = 'swayosd-style.css'
-swayosd.target = '/home/nightabyss/NightHyprland/swayosd/style.css'
+swayosd.target = 'swayosd/style.css'

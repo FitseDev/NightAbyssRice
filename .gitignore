@@ -1,12 +1,23 @@
-# Runtime state
-state/swaybg.pid
-state/current-wallpaper
-state/thumbnails/
+# Runtime state and generated caches
+state/
 
-# Separate upstream clone (simple-sddm-2) with its own .git
+# Wallpapers: ship one lightweight default; keep personal collections local
+wallpapers/*
+!wallpapers/Tux.png
+
+# Generated theme files (created by install.sh / wallust)
+gtk/colors.css
+hyprlock-colors.conf
+kitty/theme.conf
+rofi/palette.rasi
+swaync/colors.css
+swayosd/style.css
+waybar/colors.css
+
+# Local backup/editor leftovers
+*.backup
+*.before-*
+*.log
+
+# Separate upstream SDDM theme clone with its own .git
 sddm/night-hyprland/
-
-# Generated theme files
-state/hypr-colors.sh
-state/waybar-*.pid
-state/swayosd.pid

@@ -64,7 +64,7 @@
     "tooltip-format-wifi": "{essid}\nSignal: {signalStrength}%\nIP: {ipaddr}",
     "tooltip-format-ethernet": "{ifname}\nIP: {ipaddr}",
     "tooltip-format-disconnected": "Disconnected",
-    "on-click": "kitty --config /home/nightabyss/NightHyprland/kitty/kitty.conf --class nmtui -e nmtui"
+    "on-click": "sh -c 'exec kitty --config \"$HOME/NightHyprland/kitty/kitty.conf\" --class nmtui -e nmtui'"
   },
 
   "pulseaudio": {
