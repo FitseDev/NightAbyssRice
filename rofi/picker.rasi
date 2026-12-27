@@ -1,0 +1,92 @@
+* {
+    font: "JetBrainsMono Nerd Font 12";
+    background-color: transparent;
+    text-color: @fg;
+    bg: #130D1Af0;
+    panel: #3B3643e6;
+    card: #3B3643;
+    selected: #0ABCBF33;
+    fg: #AAFDFF;
+    muted: #58ABAC;
+    accent: #0ABCBF;
+    accent-alt: #0DFAFE;
+    border-col: #0ABCBF55;
+}
+
+window {
+    transparency: "real";
+    location: center;
+    anchor: center;
+    width: 620px;
+
+    border: 1px;
+    border-radius: 16px;
+    border-color: @border-col;
+    padding: 12px;
+
+    background-color: @bg;
+}
+
+mainbox {
+    spacing: 12px;
+    background-color: transparent;
+    children: [ inputbar, listview ];
+}
+
+inputbar {
+    children: [ prompt, entry ];
+    spacing: 12px;
+    padding: 7px 10px;
+    border: 1px;
+    border-radius: 11px;
+    border-color: @border-col;
+    background-color: @panel;
+}
+
+prompt {
+    background-color: transparent;
+    text-color: @accent;
+}
+
+entry {
+    background-color: transparent;
+    text-color: @fg;
+    placeholder-color: @muted;
+}
+
+listview {
+    columns: 1;
+    lines: 10;
+    fixed-height: true;
+    spacing: 4px;
+    scrollbar: false;
+    background-color: transparent;
+}
+
+element {
+    padding: 7px 10px;
+    border: 1px;
+    border-color: transparent;
+    border-radius: 10px;
+    background-color: transparent;
+    text-color: @fg;
+}
+
+element normal.normal,
+element alternate.normal {
+    background-color: transparent;
+    text-color: @fg;
+}
+
+element selected.normal,
+element selected.active,
+element selected.urgent {
+    background-color: @selected;
+    border-color: @accent;
+    text-color: @accent-alt;
+}
+
+textbox,
+case-indicator {
+    background-color: transparent;
+}

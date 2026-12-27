@@ -1,14 +1,6 @@
-/* NightHyprland — Smoky Glass + Emerald */
+/* NightHyprland — themed glass */
 
-@define-color glass rgba(41, 47, 53, 0.96);
-@define-color glass-deep rgba(31, 37, 43, 0.98);
-@define-color glass-raised rgba(58, 66, 75, 0.98);
-@define-color glass-hover rgba(101, 240, 188, 0.12);
-@define-color emerald #65F0BC;
-@define-color emerald-border rgba(101, 240, 188, 0.30);
-@define-color foreground #E8F0F2;
-@define-color muted #A6B2B8;
-@define-color danger #E98591;
+@import url("/home/nightabyss/NightHyprland/swaync/colors.css");
 
 * {
     font-family: "JetBrainsMono Nerd Font";
@@ -26,7 +18,7 @@
     background: @glass;
     color: @foreground;
     border: 1px solid @emerald-border;
-    border-radius: 14px;
+    border-radius: 12px;
     padding: 7px;
     margin: 3px;
 }
@@ -66,7 +58,7 @@
     background: @glass-raised;
     color: @muted;
     border: 1px solid transparent;
-    border-radius: 9px;
+    border-radius: 10px;
     min-width: 22px;
     min-height: 22px;
     margin: 4px;
@@ -114,7 +106,7 @@
     background: @glass-raised;
     color: @emerald;
     border: 1px solid @emerald-border;
-    border-radius: 9px;
+    border-radius: 10px;
     padding: 5px 9px;
     margin-left: 5px;
 }
@@ -123,7 +115,7 @@
     background: @glass-deep;
     color: @foreground;
     border: 1px solid @emerald-border;
-    border-radius: 17px;
+    border-radius: 16px;
     padding: 8px;
 }
 
@@ -157,7 +149,7 @@
     background: @glass;
     color: @emerald;
     border: 1px solid @emerald-border;
-    border-radius: 9px;
+    border-radius: 10px;
     padding: 4px 8px;
 }
 

@@ -55,8 +55,11 @@ local menu        = "hyprlauncher"
 
 -- See https://wiki.hypr.land/Configuring/Advanced-and-Cool/Environment-variables/
 
+hl.env("XCURSOR_THEME", "Bibata-Modern-Ice")
+hl.env("HYPRCURSOR_THEME", "Bibata-Modern-Ice")
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
+hl.env("GTK_THEME", "Adwaita:dark")
 
 
 -----------------------
@@ -91,8 +94,8 @@ hl.config({
         border_size = 2,
 
         col = {
-            active_border   = { colors = {"rgba(33ccffee)", "rgba(00ff99ee)"}, angle = 45 },
-            inactive_border = "rgba(595959aa)",
+            active_border   = { colors = {"rgba(0abcbfee)", "rgba(0dfafeee)"}, angle = 45 },
+            inactive_border = "rgba(3984ab55)",
         },
 
         -- Set to true to enable resizing windows by clicking and dragging on borders and gaps
@@ -105,7 +108,7 @@ hl.config({
     },
 
     decoration = {
-        rounding       = 10,
+        rounding       = 12,
         rounding_power = 2,
 
         -- Change transparency of focused and unfocused windows
@@ -261,7 +264,15 @@ local closeWindowBind = hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 
-hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("rofi -show drun -config /home/nightabyss/NightHyprland/rofi/launcher.rasi"))
+hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("/home/nightabyss/NightHyprland/scripts/launcher.sh"))
+hl.bind(mainMod .. " + SHIFT + L", hl.dsp.exec_cmd("/home/nightabyss/NightHyprland/scripts/lock.sh"))
+hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd("swaync-client -t -sw"))
+hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd("/home/nightabyss/NightHyprland/scripts/clipboard.sh"))
+hl.bind(mainMod .. " + TAB", hl.dsp.exec_cmd("/home/nightabyss/NightHyprland/scripts/window-switcher.sh"))
+hl.bind(mainMod .. " + period", hl.dsp.exec_cmd("/home/nightabyss/NightHyprland/scripts/emoji-picker.sh"))
+hl.bind(mainMod .. " + H", hl.dsp.exec_cmd("/home/nightabyss/NightHyprland/scripts/keybind-help.sh"))
+hl.bind(mainMod .. " + G", hl.dsp.exec_cmd("/home/nightabyss/NightHyprland/scripts/web-search.sh"))
+hl.bind(mainMod .. " + SHIFT + F", hl.dsp.exec_cmd("/home/nightabyss/NightHyprland/scripts/file-browser.sh"))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 -- Cycle between windows
 hl.bind(mainMod .. " + J", hl.dsp.window.cycle_next({ prev = true }))
@@ -302,16 +313,7 @@ end
 
 -- Example special workspace (scratchpad)
 hl.bind(mainMod .. " + S",         hl.dsp.workspace.toggle_special("magic"))
-hl.bind(mainMod .. " + SHIFT + S", function()
-    hl.exec_cmd([[
-        geometry=$(slurp) || exit
-        mkdir -p "$HOME/Pictures"
-        file=$(zenity --file-selection --save --confirm-overwrite \
-            --title="Save Screenshot" \
-            --filename="$HOME/Pictures/screenshot.png") || exit
-        grim -g "$geometry" "$file"
-    ]])
-end)
+hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("/home/nightabyss/NightHyprland/scripts/screenshot.sh"))
 
 -- Scroll through existing workspaces with mainMod + scroll
 hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
@@ -322,12 +324,14 @@ hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 -- Laptop multimedia keys for volume and LCD brightness
-hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
-hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),      { locked = true, repeating = true })
-hl.bind("XF86AudioMute",        hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),     { locked = true, repeating = true })
-hl.bind("XF86AudioMicMute",     hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),   { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessUp",  hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"),                  { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessDown",hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"),                  { locked = true, repeating = true })
+local osdVolume = "/home/nightabyss/NightHyprland/scripts/osd-volume.sh"
+local osdBrightness = "/home/nightabyss/NightHyprland/scripts/osd-brightness.sh"
+hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd(osdVolume .. " raise"), { locked = true, repeating = true })
+hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd(osdVolume .. " lower"), { locked = true, repeating = true })
+hl.bind("XF86AudioMute",        hl.dsp.exec_cmd(osdVolume .. " mute"),  { locked = true, repeating = true })
+hl.bind("XF86AudioMicMute",     hl.dsp.exec_cmd(osdVolume .. " mic-mute"), { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessUp",  hl.dsp.exec_cmd(osdBrightness .. " raise"), { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessDown",hl.dsp.exec_cmd(osdBrightness .. " lower"), { locked = true, repeating = true })
 
 -- Requires playerctl
 hl.bind("XF86AudioNext",  hl.dsp.exec_cmd("playerctl next"),       { locked = true })
@@ -386,10 +390,26 @@ hl.window_rule({
     float = true,
 })
 
--- NightHyprland: glass blur for Rofi
+-- NightHyprland: glass blur for Rofi, Waybar, notifications
 hl.layer_rule({
     name = "rofi-glass-blur",
     match = { namespace = "rofi" },
+    blur = true,
+    blur_popups = true,
+    ignore_alpha = 0.5,
+})
+
+hl.layer_rule({
+    name = "waybar-glass-blur",
+    match = { namespace = "waybar" },
+    blur = true,
+    blur_popups = true,
+    ignore_alpha = 0.5,
+})
+
+hl.layer_rule({
+    name = "swaync-glass-blur",
+    match = { namespace = "swaync" },
     blur = true,
     blur_popups = true,
     ignore_alpha = 0.5,
@@ -435,9 +455,19 @@ hl.config({
 
 hl.on("hyprland.start", function()
     hl.exec_cmd("/home/nightabyss/NightHyprland/scripts/start-wallpaper.sh")
-    -- Custom status bar
-    hl.exec_cmd("waybar -c /home/nightabyss/NightHyprland/waybar/config.jsonc -s /home/nightabyss/NightHyprland/waybar/style.css")
+    -- Themed status bars (laptop + external)
+    hl.exec_cmd("/home/nightabyss/NightHyprland/scripts/start-waybar.sh")
 
     -- Custom notifications
     hl.exec_cmd("swaync -c /home/nightabyss/NightHyprland/swaync/config.json -s /home/nightabyss/NightHyprland/swaync/style.css")
+
+    -- Idle lock / screen power management
+    hl.exec_cmd("hypridle -c /home/nightabyss/NightHyprland/hypridle.conf")
+
+    -- Clipboard history watchers
+    hl.exec_cmd("wl-paste --type text --watch cliphist store")
+    hl.exec_cmd("wl-paste --type image --watch cliphist store")
+
+    -- Volume/brightness OSD
+    hl.exec_cmd("/home/nightabyss/NightHyprland/scripts/start-swayosd.sh")
 end)

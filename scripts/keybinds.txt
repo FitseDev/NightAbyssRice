@@ -1,0 +1,36 @@
+Super + X                 Open terminal (kitty)
+Super + D                 Application launcher (rofi)
+Super + E                 File manager (thunar)
+Super + B                 Firefox
+Super + V                 VS Code
+Super + N                 Xpad
+Super + W                 Wallpaper picker
+Super + H                 This keybind cheatsheet
+Super + G                 Web search
+Super + period            Emoji picker
+Super + Tab               Window switcher
+Super + Shift + V         Clipboard history
+Super + Shift + F         File browser (rofi)
+Super + Shift + N         Toggle notification panel
+Super + Shift + L         Lock screen
+Super + Shift + S         Screenshot region and annotate (swappy)
+Super + Shift + J         Toggle split direction
+Super + Q                 Close active window
+Super + L                 Exit Hyprland
+Super + F                 Toggle fullscreen
+Super + Space             Toggle floating
+Super + P                 Toggle pseudo-tile
+Super + J / K             Cycle windows
+Super + arrows            Move focus
+Super + 1..0              Switch workspace
+Super + Shift + 1..0      Move window to workspace
+Super + S                 Toggle scratchpad
+Super + mouse wheel       Cycle workspaces
+Super + LMB drag          Move window
+Super + RMB drag          Resize window
+Volume / Brightness keys  OSD + control
+Media keys                Play / pause / next / previous
+Shift + End               Power off immediately
+Wallpaper wifi icon       Open nmtui
+Clock click               Toggle notifications
+Clock right-click         Toggle Do Not Disturb

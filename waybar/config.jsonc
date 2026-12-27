@@ -1,15 +1,17 @@
 {
   "layer": "top",
   "position": "top",
-  "height": 52,
+  "output": "eDP-1",
+  "height": 44,
   "spacing": 3,
   "margin-top": 8,
   "margin-left": 8,
   "margin-right": 8,
 
-  "modules-left": ["hyprland/workspaces"],
+  "modules-left": ["hyprland/workspaces", "hyprland/window"],
   "modules-center": ["clock"],
   "modules-right": [
+    "mpris",
     "network",
     "bluetooth",
     "group/hardware",
@@ -19,22 +21,41 @@
   ],
 
   "hyprland/workspaces": {
-    "format": "{icon}",
-    "format-icons": {
-      "1": "󰆍",
-      "2": "󰈹",
-      "3": "󰙯",
-      "4": "󰓓",
-      "5": "󰊴",
-      "default": "󰊠"
-    },
-    "on-click": "activate",
-    "sort-by-number": true
+    "format": "{name}",
+    "sort-by-number": true,
+    "on-click": "activate"
+  },
+
+  "hyprland/window": {
+    "format": "{}",
+    "max-length": 42,
+    "separate-outputs": true
   },
 
   "clock": {
     "format": "  {:%H:%M}",
-    "tooltip-format": "{:%A, %d %B %Y}"
+    "tooltip-format": "{:%A, %d %B %Y}",
+    "on-click": "swaync-client -t -sw",
+    "on-click-right": "swaync-client -d -sw"
+  },
+
+  "mpris": {
+    "format": "{player_icon} {title}",
+    "format-paused": "{player_icon} {status_icon} {title}",
+    "format-stopped": "",
+    "player-icons": {
+      "default": "󰎆",
+      "firefox": "󰈹",
+      "spotify": "󰓇"
+    },
+    "status-icons": {
+      "paused": "󰏤",
+      "playing": "󰐊"
+    },
+    "max-length": 35,
+    "on-click": "playerctl play-pause",
+    "on-scroll-up": "playerctl next",
+    "on-scroll-down": "playerctl previous"
   },
 
   "network": {

@@ -29,64 +29,60 @@
   "hide-on-action": true,
   "script-fail-notify": true,
   "widgets": [
-      "dnd",
-      "buttons-grid",
-      "mpris",
-      "volume", 
-      "backlight",
-      "title",
-      "notifications"
+    "dnd",
+    "buttons-grid",
+    "mpris",
+    "volume",
+    "backlight",
+    "title",
+    "notifications"
   ],
   "widget-config": {
-      "title": {
-          "text": "Notifications",
-          "clear-all-button": true,
-          "button-text": "Clear"
-      },
-      "dnd": {
-          "text": "Do Not Disturb"
-      },
-      "label": {
-          "max-lines": 1,
-          "text": "Notification"
-      },
-      "mpris": {
-          "image-size": 96,
-          "image-radius": 8
-      },
-      "volume": {
-          "label": "󰕾"
-      },
-      "backlight": {
-          "label": "󰃟"
-      },
-      "buttons-grid": {
-          "actions": [
-              {
-                  "label": "󰐥",
-                  "command": "bash -c $HOME/.config/hypr/scripts/Wlogout.sh"
-              },
-              {
-                  "label": "󰌾",
-                  "command": "bash -c $HOME/.config/hypr/scripts/LockScreen.sh"
-              },
-              {
-                  "label": "󰍃",
-                  "command": "bash -c $HOME/.config/hypr/scripts/Logout.sh"
-              },
-              {
-                  "label": "󰀝",
-                  "command": "bash -c $HOME/.config/hypr/scripts/AirplaneMode.sh"
-              },
-              {
-                  "label": "󰝟",
-                  "command": "pactl set-sink-mute @DEFAULT_SINK@ toggle"
-              },
-              {
-                  "label": "󰂯",
-                  "command": "blueman-manager"
-              }
-          ]
-      }
+    "title": {
+      "text": "Notifications",
+      "clear-all-button": true,
+      "button-text": "Clear"
+    },
+    "dnd": {
+      "text": "Do Not Disturb"
+    },
+    "label": {
+      "max-lines": 1,
+      "text": "Notification"
+    },
+    "mpris": {
+      "image-size": 96,
+      "image-radius": 8
+    },
+    "volume": {
+      "label": "󰕾"
+    },
+    "backlight": {
+      "label": "󰃟"
+    },
+    "buttons-grid": {
+      "actions": [
+        {
+          "label": "󰌾",
+          "command": "/home/nightabyss/NightHyprland/scripts/lock.sh"
+        },
+        {
+          "label": "󰍃",
+          "command": "hyprctl dispatch 'hl.dsp.exit()'"
+        },
+        {
+          "label": "󰤨",
+          "command": "kitty --config /home/nightabyss/NightHyprland/kitty/kitty.conf --class nmtui -e nmtui"
+        },
+        {
+          "label": "󰂯",
+          "command": "blueman-manager"
+        },
+        {
+          "label": "󰝟",
+          "command": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+        }
+      ]
+    }
   }
 }

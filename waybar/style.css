@@ -1,6 +1,8 @@
+@import url("/home/nightabyss/NightHyprland/waybar/colors.css");
+
 * {
     font-family: "JetBrainsMono Nerd Font";
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 500;
     min-height: 0;
     border: none;
@@ -8,84 +10,108 @@
 
 window#waybar {
     background: transparent;
-    color: #E8F0F2;
+    color: @fg;
 }
 
-/* Smoky gray glass capsules */
+/* Glass capsules */
 #workspaces,
 #clock,
+#window,
+#mpris,
 #network,
 #bluetooth,
 #hardware,
 #pulseaudio,
 #battery,
 #tray {
-    background: rgba(41, 47, 53, 0.96);
-    color: #E8F0F2;
-    border: 1px solid rgba(101, 240, 188, 0.25);
+    background: @glass;
+    color: @fg;
+    border: 1px solid @border;
     border-radius: 11px;
-    margin: 4px 3px;
-    padding: 0 8px;
+    margin: 5px 3px;
+    padding: 0 10px;
 }
 
 /* Workspaces */
 #workspaces {
-    padding: 0 3px;
+    padding: 0 4px;
 }
 
 #workspaces button {
-    color: #9BAEAC;
+    color: @fg-dim;
     background: transparent;
     border: none;
     border-radius: 8px;
-    padding: 0 8px;
+    padding: 0 7px;
+    min-width: 18px;
     margin: 3px 1px;
     transition: background 150ms ease, color 150ms ease;
 }
 
 #workspaces button:hover {
-    color: #8BFFD3;
-    background: rgba(101, 240, 188, 0.12);
+    color: @accent-bright;
+    background: @glass-hover;
 }
 
 #workspaces button.active {
-    color: #14211D;
-    background: #65F0BC;
+    color: @bg;
+    background: @accent;
     font-weight: bold;
 }
 
 #workspaces button.urgent {
-    color: #FFFFFF;
-    background: #B95D68;
+    color: @bg;
+    background: @danger;
+}
+
+/* Active window */
+#window {
+    color: @fg-dim;
+    padding: 0 12px;
+}
+
+#window.empty {
+    background: transparent;
+    border-color: transparent;
 }
 
 /* Clock */
 #clock {
-    color: #F2F6F7;
+    color: @fg;
     font-weight: bold;
+    padding: 0 14px;
+}
+
+/* Media */
+#mpris {
+    color: @accent;
     padding: 0 12px;
+}
+
+#mpris.paused {
+    color: @fg-dim;
 }
 
 /* Network and Bluetooth */
 #network,
 #bluetooth {
-    color: #8BFFD3;
+    color: @accent;
 }
 
 #network.disconnected,
 #bluetooth.disabled,
 #bluetooth.off {
-    color: #82918F;
+    color: @fg-dim;
 }
 
 /* Hardware hover drawer */
 #hardware {
-    background: rgba(41, 47, 53, 0.96);
+    background: @glass;
     padding: 0 7px;
 }
 
 #custom-hardware {
-    color: #65F0BC;
+    color: @accent;
     background: transparent;
     padding: 0 3px;
 }
@@ -93,69 +119,69 @@ window#waybar {
 #cpu,
 #memory,
 #temperature {
-    background: rgba(48, 56, 63, 0.98);
-    border: 1px solid rgba(101, 240, 188, 0.20);
-    border-radius: 9px;
+    background: @glass-raised;
+    border: 1px solid @border;
+    border-radius: 10px;
     margin: 2px 3px;
     padding: 2px 8px;
 }
 
 #cpu {
-    color: #8ADBC1;
+    color: @secondary;
 }
 
 #memory {
-    color: #C4B5FD;
+    color: @accent-alt;
 }
 
 #temperature {
-    color: #E6C985;
+    color: @warning;
 }
 
 #temperature.critical {
-    color: #FF8585;
+    color: @danger;
 }
 
 /* Audio */
 #pulseaudio {
-    color: #A9D7F5;
+    color: @secondary;
 }
 
 #pulseaudio.muted {
-    color: #879397;
+    color: @fg-dim;
 }
 
 /* Battery */
 #battery {
-    color: #B9EBD5;
+    color: @accent;
 }
 
 #battery.charging {
-    color: #65F0BC;
+    color: @accent-bright;
 }
 
 #battery.warning {
-    color: #E6C985;
+    color: @warning;
 }
 
 #battery.critical {
-    color: #FF8585;
+    color: @danger;
 }
 
 /* System tray */
 #tray {
-    padding: 0 7px;
+    padding: 0 8px;
 }
 
 #tray > .needs-attention {
-    color: #FF8585;
+    color: @danger;
 }
 
 /* Tooltips */
 tooltip {
-    background: rgba(35, 41, 47, 0.98);
-    color: #E8F0F2;
-    border: 1px solid rgba(101, 240, 188, 0.35);
-    border-radius: 9px;
-    padding: 6px 9px;
+    background: @glass-deep;
+    color: @fg;
+    border: 1px solid @border-strong;
+    border-radius: 10px;
+    padding: 6px 10px;
 }

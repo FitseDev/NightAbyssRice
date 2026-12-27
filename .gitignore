@@ -5,3 +5,8 @@ state/thumbnails/
 
 # Separate upstream clone (simple-sddm-2) with its own .git
 sddm/night-hyprland/
+
+# Generated theme files
+state/hypr-colors.sh
+state/waybar-*.pid
+state/swayosd.pid
